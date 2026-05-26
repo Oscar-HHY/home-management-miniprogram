@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="grid">
+    <view class="category-card" wx:for="{{categories}}" wx:key="key">
+      <view class="category-label">{{item.label}}</view>
+    </view>
+  </view>
+</view>

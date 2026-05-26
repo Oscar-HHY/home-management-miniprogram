@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="row">头像区</view>
+  <view class="row">家庭信息区</view>
+  <view class="row">成员列表区</view>
+  <view class="row">邀请码区</view>
+  <view class="row">设置入口区</view>
+</view>

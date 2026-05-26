@@ -36,9 +36,33 @@ codex exec --skip-git-repo-check --sandbox workspace-write "<明确的任务描�
 - 微信小程序代码统一放在 `Wechat Mini-Program/`
 - 提交信息用中文，简洁说明改动
 - 暂未引入 npm / 构建工具，先用原生小程序结构
+- AppID：`REDACTED`
+- 微信云开发环境 ID：`cloud1-d0gxrjpul5ffd6b68`
+
+## 目标用户
+
+**核心人群：35-55 岁的中国家庭主力**（"三明治一代"——上有老下有小）
+
+这条约束影响所有 UX 决策：
+- 字号：正文 ≥ 32rpx，标题 ≥ 40rpx（老花眼起步年龄）
+- 触控区域：≥ 88rpx（44pt 标准）
+- 配色：高对比、避免饱和度过高的霓虹色
+- 信息密度：低，每屏少量主要操作，认知负担小
+- 交互：避开 trendy 模式（glassmorphism、隐藏汉堡菜单），用熟悉的 TabBar/卡片/列表
+- 动效：克制，慢一点也无妨
+- 文案：清晰直白，避免年轻互联网黑话
+
+## AI 服务（阶段 5 用）
+
+- 服务商：火山引擎 Coding Plan（月付订阅）
+- API Key 名：`Coding_Plan`（不进 git / 不进对话，存云函数环境变量）
+- Base URL（OpenAI 兼容）：`https://ark.cn-beijing.volces.com/api/coding/v3`
+- 调用方式：云函数里用 `openai` npm 包，`baseURL` 改成上面这个
+- 模型：Auto 自动路由
+- 视觉模型当前 endpoint 不含，截图 OCR 需另接火山 OCR 服务
 
 ## 环境信息
 
 - Codex CLI：v0.133.0，ChatGPT 订阅认证，模型 `gpt-5.5`
-- 微信开发者工具：本地需另装
+- 微信开发者工具：本地需另装，导入项目时**指向 `Wechat Mini-Program/` 子文件夹**
 - 工作目录路径含中文，工具命令里用引号包起来即可

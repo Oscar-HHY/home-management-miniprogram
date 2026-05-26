@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="entry-card" bindtap="onTextAdd">
+    <view class="entry-title">文字快速添加</view>
+    <view class="entry-subtitle">（阶段 5 接入 AI）</view>
+  </view>
+
+  <view class="entry-card" bindtap="onVoiceAdd">
+    <view class="entry-title">语音录入</view>
+    <view class="entry-subtitle">（阶段 5 接入 AI）</view>
+  </view>
+
+  <view class="entry-card" bindtap="onImageAdd">
+    <view class="entry-title">截图识别</view>
+    <view class="entry-subtitle">（阶段 5 接入 AI）</view>
+  </view>
+</view>

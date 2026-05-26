@@ -1,0 +1,20 @@
+.page {
+  padding: 20rpx;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.category-card {
+  padding: 30rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.category-label {
+  font-size: 30rpx;
+  font-weight: 500;
+}
