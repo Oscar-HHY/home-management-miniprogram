@@ -3,7 +3,7 @@
   <view class="page-subtitle">随手一说一拍，AI 帮你整理成清单</view>
 
   <view class="entry-card" wx:for="{{entries}}" wx:key="key" bindtap="onEntryTap" data-key="{{item.key}}">
-    <view class="entry-icon">{{item.icon}}</view>
+    <image class="entry-icon" src="{{item.iconSrc}}" mode="aspectFit"></image>
     <view class="entry-main">
       <view class="entry-title">{{item.title}}</view>
       <view class="entry-example">{{item.example}}</view>

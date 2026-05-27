@@ -43,7 +43,7 @@
     <view class="bottom-bar">
       <button class="bar-btn outline" bindtap="onEnterEdit">编辑</button>
       <button class="bar-btn danger" bindtap="onDelete">删除</button>
-      <button class="bar-btn {{todo.status === 'completed' ? 'outline' : 'filled'}}" bindtap="onToggleComplete">完成</button>
+      <button class="bar-btn {{todo.status === 'completed' ? 'outline' : 'filled'}}" bindtap="onToggleComplete">{{todo.status === 'completed' ? '撤销完成' : '标记完成'}}</button>
     </view>
   </block>
 

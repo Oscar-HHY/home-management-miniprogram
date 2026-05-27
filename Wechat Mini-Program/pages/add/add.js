@@ -5,19 +5,19 @@ Page({
         key: 'text',
         title: '文字快速添加',
         example: '试试：『下周三带妈做复查』',
-        icon: '✏️'
+        iconSrc: '/images/icon-pencil.svg'
       },
       {
         key: 'voice',
         title: '语音录入',
         example: '试试：『明天接孩子放学，记得带雨伞』',
-        icon: '🎤'
+        iconSrc: '/images/icon-mic.svg'
       },
       {
         key: 'image',
         title: '截图识别',
         example: '上传学校通知、缴费截图、体检报告',
-        icon: '📷'
+        iconSrc: '/images/icon-camera.svg'
       }
     ]
   },

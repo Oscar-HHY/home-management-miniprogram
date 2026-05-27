@@ -157,8 +157,15 @@ Page({
         action: 'toggleComplete',
         _id: this.data.todo._id
       },
-      success: () => {
+      success: (res) => {
+        const result = (res && res.result) || {}
         this.loadTodo()
+        if (result.code === 0 && result.data) {
+          wx.showToast({
+            title: result.data.status === 'completed' ? '已完成' : '已撤销',
+            icon: 'success'
+          })
+        }
       }
     })
   },

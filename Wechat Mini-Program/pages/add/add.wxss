@@ -33,8 +33,7 @@
 
 .entry-icon {
   width: 76rpx;
-  font-size: 56rpx;
-  line-height: 1;
+  height: 76rpx;
   flex: 0 0 auto;
 }
 

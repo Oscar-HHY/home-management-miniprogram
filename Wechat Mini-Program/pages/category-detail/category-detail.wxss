@@ -79,19 +79,37 @@
   opacity: 0.5;
 }
 
-.todo-check {
+.check-zone {
   position: absolute;
-  left: 28rpx;
-  top: 36rpx;
-  width: 44rpx;
-  height: 44rpx;
-  border: 3rpx solid #F26F4C;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-check {
+  width: 52rpx;
+  height: 52rpx;
+  border: 4rpx solid #F26F4C;
   border-radius: 50%;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .todo-check.checked {
   background: #F26F4C;
+}
+
+.check-mark {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .todo-main {
