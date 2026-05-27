@@ -65,6 +65,42 @@ exports.main = async (event) => {
     return { code: 0, data: { baidu, arkRoot, arkApi }, msg: 'ping done' }
   }
 
+  if (event.action === 'rawcall') {
+    const https = require('https')
+    const model = event.model || 'ark-code-latest'
+    const body = JSON.stringify({
+      model,
+      messages: [{ role: 'user', content: '说"你好"两个字即可' }],
+      max_tokens: 20
+    })
+    return new Promise((resolve) => {
+      const req = https.request({
+        hostname: 'ark.cn-beijing.volces.com',
+        port: 443,
+        path: '/api/coding/v3/chat/completions',
+        method: 'POST',
+        timeout: 12000,
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(body),
+          'Authorization': 'Bearer ' + (process.env.ARK_API_KEY || '')
+        }
+      }, (res) => {
+        let data = ''
+        res.on('data', (chunk) => { data += chunk })
+        res.on('end', () => resolve({
+          code: 0,
+          msg: 'rawcall done',
+          data: { status: res.statusCode, body: data.slice(0, 1500) }
+        }))
+      })
+      req.on('error', (err) => resolve({ code: 1, msg: 'request error', data: { error: err.message, errcode: err.code } }))
+      req.on('timeout', () => { req.destroy(); resolve({ code: 2, msg: 'timeout-12s', data: { model } }) })
+      req.write(body)
+      req.end()
+    })
+  }
+
   const text = (event.text || '').trim()
   if (!text) {
     return { code: 1, msg: '请输入内容' }
