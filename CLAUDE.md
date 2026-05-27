@@ -38,6 +38,15 @@ codex exec --skip-git-repo-check --sandbox workspace-write "<明确的任务描�
 - 暂未引入 npm / 构建工具，先用原生小程序结构
 - AppID：`REDACTED`
 - 微信云开发环境 ID：`cloud1-d0gxrjpul5ffd6b68`
+- 云数据库集合需手动创建：`users`（openid 唯一索引）、`families`（inviteCode 唯一索引）
+
+## UI 决策（基于 Stitch 设计稿）
+
+- 设计色板：主色 `#F26F4C`、辅助 `#2C5F7B`、背景 `#FAF7F2`、危险 `#BA1A1A`
+- 底部 4 个 Tab 标签：**首页 / 分类 / 添加 / 我的**（最后一个用"我的"，不是"个人"）
+- "添加"是**中间凸出的圆形主色按钮**——必须用 `custom-tab-bar` 自定义实现（原生不支持凸起样式）
+- 分类详情页的待办卡片要显示**对应成员小头像**，标识"这是谁的事"
+- 添加待办主页**不要再加自定义头部**（顶部图标行），保持页面间结构一致
 
 ## 目标用户
 
