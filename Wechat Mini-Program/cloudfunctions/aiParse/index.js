@@ -80,7 +80,9 @@ exports.main = async (event) => {
   try {
     const client = new OpenAI({
       baseURL: 'https://ark.cn-beijing.volces.com/api/coding/v3',
-      apiKey: process.env.ARK_API_KEY
+      apiKey: process.env.ARK_API_KEY,
+      timeout: 15000,
+      maxRetries: 0
     })
     const response = await client.chat.completions.create({
       model: 'ark-code-latest',
@@ -95,6 +97,13 @@ exports.main = async (event) => {
 
     return { code: 0, data: parsed, msg: 'ok' }
   } catch (err) {
-    return { code: 6, msg: 'AI 解析失败', data: getFallback(text) }
+    console.error('aiParse error:', err)
+    const detail = err && (err.message || err.toString()) || 'unknown error'
+    const status = err && err.status
+    return {
+      code: 6,
+      msg: 'AI 解析失败: ' + (status ? '[' + status + '] ' : '') + detail,
+      data: getFallback(text)
+    }
   }
 }
