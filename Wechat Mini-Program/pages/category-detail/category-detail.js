@@ -134,19 +134,19 @@ Page({
   getCurrentFilters() {
     const today = getDateKey()
     const filters = this.getBaseFilters()
+    if (this.data.filterKey === 'done') {
+      filters.status = 'completed'
+    } else {
+      filters.status = 'pending'
+    }
     if (this.data.filterKey === 'today') {
       filters.dueDateFrom = today
       filters.dueDateTo = today
-      filters.status = 'pending'
     } else if (this.data.filterKey === 'week') {
       filters.dueDateFrom = today
       filters.dueDateTo = getDateKey(7)
-      filters.status = 'pending'
     } else if (this.data.filterKey === 'overdue') {
       filters.dueDateTo = getDateKey(-1)
-      filters.status = 'pending'
-    } else if (this.data.filterKey === 'done') {
-      filters.status = 'completed'
     }
     return filters
   },
