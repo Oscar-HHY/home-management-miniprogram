@@ -1,0 +1,143 @@
+.page {
+  min-height: 100vh;
+  padding: 28rpx 28rpx 160rpx;
+  box-sizing: border-box;
+  background: #FAF7F2;
+  color: #2C2C2C;
+}
+
+.hint-card {
+  min-height: 76rpx;
+  padding: 0 28rpx;
+  display: flex;
+  align-items: center;
+  border-radius: 16rpx;
+  background: #ECE6DE;
+}
+
+.hint-icon {
+  margin-right: 12rpx;
+  font-size: 30rpx;
+}
+
+.hint-text {
+  color: #6B6259;
+  font-size: 28rpx;
+}
+
+.card {
+  margin-top: 24rpx;
+  padding: 30rpx 32rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.06);
+}
+
+.small-label {
+  color: #8A8178;
+  font-size: 28rpx;
+}
+
+.original-text {
+  margin-top: 14rpx;
+  color: #2C2C2C;
+  font-size: 32rpx;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.section-title {
+  margin-bottom: 8rpx;
+  color: #2C2C2C;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.form-row {
+  min-height: 104rpx;
+  padding: 22rpx 0;
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx solid #EFE9E2;
+  box-sizing: border-box;
+}
+
+.form-row:last-child {
+  border-bottom: 0;
+}
+
+.textarea-row {
+  align-items: flex-start;
+}
+
+.row-label {
+  width: 168rpx;
+  flex-shrink: 0;
+  color: #8A8178;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.row-input,
+.row-value,
+.row-textarea {
+  flex: 1;
+  min-width: 0;
+  color: #2C2C2C;
+  font-size: 32rpx;
+  line-height: 1.45;
+}
+
+.row-input {
+  height: 56rpx;
+}
+
+.row-value {
+  text-align: right;
+}
+
+.row-textarea {
+  width: 100%;
+  min-height: 96rpx;
+}
+
+.placeholder {
+  color: #A7A096;
+}
+
+.tappable {
+  cursor: pointer;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 18rpx;
+  background: #fff;
+  box-shadow: 0 -8rpx 28rpx rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.reparse-btn,
+.save-btn {
+  min-height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+}
+
+.reparse-btn {
+  width: 40%;
+  color: #F26F4C;
+  background: #fff;
+  border: 2rpx solid #F26F4C;
+}
+
+.save-btn {
+  width: 60%;
+  color: #fff;
+  background: #F26F4C;
+}

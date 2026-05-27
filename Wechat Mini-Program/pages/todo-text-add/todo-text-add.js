@@ -1,9 +1,20 @@
 const { categories, byKey } = require('../../utils/categories')
 
-function getDateKey(offset = 0) {
-  const date = new Date()
-  date.setDate(date.getDate() + offset)
-  return date.toISOString().slice(0, 10)
+const quickDatePrefixes = {
+  today: '今天',
+  tomorrow: '明天',
+  nextWeek: '下周'
+}
+
+function getFallbackParsed(text) {
+  return {
+    title: text.slice(0, 20),
+    category: 'parents',
+    dueDate: '',
+    location: '',
+    notes: '',
+    peopleHint: ''
+  }
 }
 
 Page({
@@ -66,45 +77,54 @@ Page({
       return
     }
 
-    let dueDate = ''
-    if (this.data.quickDate === 'today') {
-      dueDate = getDateKey()
-    } else if (this.data.quickDate === 'tomorrow') {
-      dueDate = getDateKey(1)
-    } else if (this.data.quickDate === 'nextWeek') {
-      dueDate = getDateKey(7)
-    }
+    const quickDatePrefix = quickDatePrefixes[this.data.quickDate] || ''
+    const prefixedText = quickDatePrefix ? `${quickDatePrefix} ${text}` : text
 
     this.setData({ loading: true })
     wx.cloud.callFunction({
-      name: 'todos',
+      name: 'aiParse',
       data: {
-        action: 'create',
-        todo: {
-          title: text,
-          category: this.data.categoryKey,
-          dueDate,
-          source: 'text'
-        }
+        text: prefixedText
       },
       success: (res) => {
         const result = res.result || {}
         if (result.code !== 0) {
           wx.showToast({
-            title: result.msg || '创建失败',
+            title: 'AI 暂不可用，请手动整理',
             icon: 'none'
+          })
+          getApp().globalData.aiParseInput = {
+            text,
+            parseText: prefixedText,
+            parsed: result.data || getFallbackParsed(text)
+          }
+          wx.navigateTo({
+            url: '/pages/ai-confirm/ai-confirm'
           })
           return
         }
 
-        wx.redirectTo({
-          url: `/pages/todo-detail/todo-detail?id=${result.data._id}`
+        getApp().globalData.aiParseInput = {
+          text,
+          parseText: prefixedText,
+          parsed: result.data
+        }
+        wx.navigateTo({
+          url: '/pages/ai-confirm/ai-confirm'
         })
       },
       fail: () => {
         wx.showToast({
-          title: '创建失败',
+          title: 'AI 暂不可用，请手动整理',
           icon: 'none'
+        })
+        getApp().globalData.aiParseInput = {
+          text,
+          parseText: prefixedText,
+          parsed: getFallbackParsed(text)
+        }
+        wx.navigateTo({
+          url: '/pages/ai-confirm/ai-confirm'
         })
       },
       complete: () => {

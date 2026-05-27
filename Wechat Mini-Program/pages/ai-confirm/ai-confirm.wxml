@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="hint-card">
+    <text class="hint-icon">✨</text>
+    <text class="hint-text">由 AI 协助生成，请您过目修改</text>
+  </view>
+
+  <view class="card original-card">
+    <view class="small-label">您说的：</view>
+    <view class="original-text">{{originalText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">AI 整理为：</view>
+
+    <view class="form-row">
+      <view class="row-label">📌 标题</view>
+      <input class="row-input" value="{{parsed.title}}" bindinput="onTitleInput" placeholder="请输入标题" />
+    </view>
+
+    <view class="form-row tappable" bindtap="onPickCategory">
+      <view class="row-label">🏷️ 分类</view>
+      <view class="row-value">{{categoryLabel}} ▾</view>
+    </view>
+
+    <picker mode="date" value="{{parsed.dueDate}}" bindchange="onPickDueDate">
+      <view class="form-row tappable">
+        <view class="row-label">🕒 时间</view>
+        <view class="row-value {{parsed.dueDate ? '' : 'placeholder'}}">{{parsed.dueDate || '未设置'}} ▾</view>
+      </view>
+    </picker>
+
+    <view class="form-row">
+      <view class="row-label">📍 地点</view>
+      <input class="row-input" value="{{parsed.location}}" bindinput="onLocationInput" placeholder="未设置" />
+    </view>
+
+    <view class="form-row">
+      <view class="row-label">👤 涉及</view>
+      <input class="row-input" value="{{parsed.peopleHint}}" bindinput="onPeopleHintInput" placeholder="如：妈妈" />
+    </view>
+
+    <view class="form-row textarea-row">
+      <view class="row-label">📝 备注</view>
+      <textarea class="row-textarea" auto-height value="{{parsed.notes}}" bindinput="onNotesInput" placeholder="未设置"></textarea>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="reparse-btn" loading="{{reparsing}}" disabled="{{reparsing || saving}}" bindtap="onReparse">重新整理</button>
+    <button class="save-btn" loading="{{saving}}" disabled="{{saving || reparsing}}" bindtap="onSave">保存为待办</button>
+  </view>
+</view>
