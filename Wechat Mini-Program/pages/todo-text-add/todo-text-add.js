@@ -99,7 +99,7 @@ Page({
             parsed: result.data || getFallbackParsed(text)
           }
           wx.navigateTo({
-            url: '/pages/ai-confirm/ai-confirm'
+            url: '/pages/ai-result/ai-result'
           })
           return
         }
@@ -110,7 +110,7 @@ Page({
           parsed: result.data
         }
         wx.navigateTo({
-          url: '/pages/ai-confirm/ai-confirm'
+          url: '/pages/ai-result/ai-result'
         })
       },
       fail: () => {
@@ -124,7 +124,7 @@ Page({
           parsed: getFallbackParsed(text)
         }
         wx.navigateTo({
-          url: '/pages/ai-confirm/ai-confirm'
+          url: '/pages/ai-result/ai-result'
         })
       },
       complete: () => {

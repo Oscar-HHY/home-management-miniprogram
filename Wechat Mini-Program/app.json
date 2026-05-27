@@ -7,7 +7,7 @@
     "pages/category-detail/category-detail",
     "pages/todo-detail/todo-detail",
     "pages/todo-text-add/todo-text-add",
-    "pages/ai-confirm/ai-confirm"
+    "pages/ai-result/ai-result"
   ],
   "window": {
     "navigationBarBackgroundColor": "#fff",
