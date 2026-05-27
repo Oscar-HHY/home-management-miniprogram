@@ -45,6 +45,26 @@ function parseJsonContent(content, text) {
 }
 
 exports.main = async (event) => {
+  if (event.action === 'ping') {
+    const https = require('https')
+    function test(hostname, path = '/') {
+      return new Promise((resolve) => {
+        const req = https.request({
+          hostname, port: 443, path, method: 'GET', timeout: 5000
+        }, (res) => resolve({ ok: true, status: res.statusCode }))
+        req.on('error', (err) => resolve({ ok: false, error: err.message, code: err.code }))
+        req.on('timeout', () => { req.destroy(); resolve({ ok: false, error: 'timeout-5s' }) })
+        req.end()
+      })
+    }
+    const [baidu, arkRoot, arkApi] = await Promise.all([
+      test('www.baidu.com'),
+      test('ark.cn-beijing.volces.com'),
+      test('ark.cn-beijing.volces.com', '/api/coding/v3/models')
+    ])
+    return { code: 0, data: { baidu, arkRoot, arkApi }, msg: 'ping done' }
+  }
+
   const text = (event.text || '').trim()
   if (!text) {
     return { code: 1, msg: '请输入内容' }
