@@ -1,0 +1,66 @@
+.custom-tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: calc(110rpx + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #ffffff;
+  border-top: 1rpx solid #ECEDEF;
+  box-sizing: border-box;
+}
+
+.tab-item {
+  position: relative;
+  flex: 1;
+  min-height: 88rpx;
+  color: #7A7E83;
+  text-align: center;
+}
+
+.tab-dot {
+  width: 32rpx;
+  height: 32rpx;
+  margin: 16rpx auto 6rpx;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tab-label {
+  font-size: 24rpx;
+  line-height: 32rpx;
+}
+
+.active {
+  color: #F26F4C;
+}
+
+.center-tab {
+  min-height: 110rpx;
+}
+
+.add-button {
+  position: absolute;
+  left: 50%;
+  top: -30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  color: #ffffff;
+  font-size: 56rpx;
+  line-height: 100rpx;
+  background: #F26F4C;
+  border-radius: 50%;
+  box-shadow: 0 6rpx 16rpx rgba(242, 111, 76, 0.35);
+  transform: translateX(-50%);
+}
+
+.center-label {
+  margin-top: 78rpx;
+}

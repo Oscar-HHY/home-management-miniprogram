@@ -1,4 +1,10 @@
 Page({
+  onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2 })
+    }
+  },
+
   onTextAdd() {
     wx.showToast({
       title: 'V1 暂未实现',

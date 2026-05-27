@@ -22,5 +22,11 @@ Page({
         label: '家庭维修'
       }
     ]
+  },
+
+  onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 1 })
+    }
   }
 })
