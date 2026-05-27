@@ -3,7 +3,10 @@
     "pages/index/index",
     "pages/category/category",
     "pages/add/add",
-    "pages/me/me"
+    "pages/me/me",
+    "pages/category-detail/category-detail",
+    "pages/todo-detail/todo-detail",
+    "pages/todo-text-add/todo-text-add"
   ],
   "window": {
     "navigationBarBackgroundColor": "#fff",

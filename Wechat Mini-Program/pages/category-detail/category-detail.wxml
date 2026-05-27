@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="banner" style="background: {{category ? category.accent : '#F4D5D0'}};">
+    <view class="banner-number">{{counts.total}}</view>
+    <view class="banner-title">项待办</view>
+    <view class="banner-sub">进行中 {{counts.pending}} · 已完成 {{counts.completed}}</view>
+  </view>
+
+  <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="filter-row">
+      <view wx:for="{{filters}}" wx:key="key" class="filter-chip {{filterKey === item.key ? 'active' : ''}}" bindtap="onFilterTap" data-key="{{item.key}}">{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="todo-list">
+    <view class="todo-card {{item.status === 'completed' ? 'completed' : ''}}" wx:for="{{todos}}" wx:key="_id" bindtap="onTodoTap" data-id="{{item._id}}">
+      <view class="todo-check {{item.status === 'completed' ? 'checked' : ''}}" catchtap="onToggleComplete" data-id="{{item._id}}"></view>
+      <view class="todo-main">
+        <view class="todo-title">{{item.title}}</view>
+        <view class="todo-sub">{{item.dueDate || '未设置日期'}} · {{item.location || '未设置地点'}}</view>
+      </view>
+      <view class="todo-side">
+        <view class="state-pill state-{{item.stateKind}}">{{item.stateText}}</view>
+        <image wx:if="{{item.avatar.type === 'image'}}" class="avatar" src="{{item.avatar.src}}" mode="aspectFill"></image>
+        <view wx:else class="avatar initial" style="background: {{item.avatar.color}};">{{item.avatar.char}}</view>
+      </view>
+    </view>
+    <view wx:if="{{todos.length === 0}}" class="empty-text">暂无待办</view>
+  </view>
+
+  <view class="fab" bindtap="onAddTap">+</view>
+</view>

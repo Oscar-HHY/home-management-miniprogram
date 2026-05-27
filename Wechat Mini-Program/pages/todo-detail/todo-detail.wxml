@@ -1,0 +1,82 @@
+<view class="page" wx:if="{{todo}}">
+  <block wx:if="{{!editMode}}">
+    <view class="hero-card">
+      <view class="category-pill" style="background: {{categoriesMap[todo.category].accent}}; color: {{categoriesMap[todo.category].text}};">{{categoriesMap[todo.category].label}}</view>
+      <view class="detail-title">{{todo.title}}</view>
+      <view class="status-pill status-{{statusKind}}">{{statusText}}</view>
+    </view>
+
+    <button class="complete-main" bindtap="onToggleComplete">{{todo.status === 'completed' ? '标记为未完成' : '标记为已完成'}}</button>
+
+    <view class="detail-card">
+      <view class="detail-row">
+        <view class="row-label">🕒 时间</view>
+        <view class="row-value">{{todo.dueDate || '未设置'}}</view>
+      </view>
+      <view class="detail-row">
+        <view class="row-label">📍 地点</view>
+        <view class="row-value">{{todo.location || '未设置'}}</view>
+      </view>
+      <view class="detail-row">
+        <view class="row-label">👤 涉及</view>
+        <view class="row-value">{{memberNames}}</view>
+      </view>
+      <view class="detail-row">
+        <view class="row-label">📝 备注</view>
+        <view class="row-value">{{todo.notes || '空'}}</view>
+      </view>
+      <view class="detail-row">
+        <view class="row-label">🤖 来源</view>
+        <view class="row-value">{{sourceText}}</view>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <view class="card-title">活动记录</view>
+      <view class="log-row" wx:for="{{activityLog}}" wx:key="at">
+        <view class="log-main">{{item.name}} · {{item.actionText}}</view>
+        <view class="log-time">{{item.timeText}}</view>
+      </view>
+      <view wx:if="{{activityLog.length === 0}}" class="empty-text">暂无记录</view>
+    </view>
+
+    <view class="bottom-bar">
+      <button class="bar-btn outline" bindtap="onEnterEdit">编辑</button>
+      <button class="bar-btn danger" bindtap="onDelete">删除</button>
+      <button class="bar-btn {{todo.status === 'completed' ? 'outline' : 'filled'}}" bindtap="onToggleComplete">完成</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="hero-card">
+      <view class="category-picker" bindtap="onPickCategory">{{editCategoryLabel}} ▾</view>
+      <input class="title-input" value="{{editFields.title}}" bindinput="onTitleInput" placeholder="待办标题" />
+    </view>
+
+    <view class="detail-card edit-card">
+      <view class="edit-row" bindtap="onPickCategory">
+        <view class="row-label">分类</view>
+        <view class="row-value">{{editCategoryLabel}} ▾</view>
+      </view>
+      <picker mode="date" value="{{editFields.dueDate}}" bindchange="onDueDateChange">
+        <view class="edit-row">
+          <view class="row-label">时间</view>
+          <view class="row-value">{{editFields.dueDate || '未设置'}} ▾</view>
+        </view>
+      </picker>
+      <view class="edit-row">
+        <view class="row-label">地点</view>
+        <input class="edit-input" value="{{editFields.location}}" bindinput="onLocationInput" placeholder="未设置" />
+      </view>
+      <view class="edit-notes">
+        <view class="row-label">备注</view>
+        <textarea class="notes-textarea" value="{{editFields.notes}}" bindinput="onNotesInput" placeholder="空"></textarea>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <button class="bar-btn outline" bindtap="onCancelEdit">取消</button>
+      <button class="bar-btn filled wide" bindtap="onSaveEdit">保存</button>
+    </view>
+  </block>
+</view>

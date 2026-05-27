@@ -1,17 +1,63 @@
 <view class="page">
   <block wx:if="{{hasFamily}}">
-    <view class="header">今日家庭待办</view>
-
-    <view class="section card">
-      <view class="section-title">今天要做什么</view>
+    <view class="greeting">
+      <view class="greeting-title">{{greeting}}，{{user.nickname || '家人'}}</view>
+      <view class="greeting-subtitle">家里事，咱一起记着</view>
     </view>
 
     <view class="section card">
-      <view class="section-title">即将到期</view>
+      <view class="section-head">
+        <view class="section-title">今日待办</view>
+        <view class="section-badge">{{stats.todayCount}} 项</view>
+      </view>
+      <view wx:for="{{todayTodos}}" wx:key="_id" class="todo-row" bindtap="onTodoTap" data-id="{{item._id}}">
+        <view class="todo-check" catchtap="onToggleComplete" data-id="{{item._id}}"></view>
+        <view class="todo-main">
+          <view class="todo-meta">
+            <view class="category-dot" style="background: {{categoriesMap[item.category].accent}};"></view>
+            <view class="category-label">{{categoriesMap[item.category].label}}</view>
+          </view>
+          <view class="todo-title">{{item.title}}</view>
+          <view class="todo-sub">今天 · {{item.location || '未设置地点'}}</view>
+        </view>
+      </view>
+      <view wx:if="{{todayTodos.length === 0}}" class="empty-card-text">今天暂无待办</view>
+      <view class="view-all" bindtap="onViewToday">查看全部 →</view>
     </view>
 
     <view class="section card">
-      <view class="section-title">已完成统计</view>
+      <view class="section-head">
+        <view class="section-title title-amber">即将到期</view>
+        <view class="section-badge amber">{{stats.upcomingCount}} 项</view>
+      </view>
+      <view wx:for="{{upcomingTodos}}" wx:key="_id" class="todo-row" bindtap="onTodoTap" data-id="{{item._id}}">
+        <view class="todo-check" catchtap="onToggleComplete" data-id="{{item._id}}"></view>
+        <view class="todo-main">
+          <view class="todo-meta">
+            <view class="category-dot" style="background: {{categoriesMap[item.category].accent}};"></view>
+            <view class="category-label">{{categoriesMap[item.category].label}}</view>
+            <view class="date-pill">{{item.dueDate}}</view>
+          </view>
+          <view class="todo-title">{{item.title}}</view>
+          <view class="todo-sub">{{item.dueDate}} · {{item.location || '未设置地点'}}</view>
+        </view>
+      </view>
+      <view wx:if="{{upcomingTodos.length === 0}}" class="empty-card-text">近三天暂无待办</view>
+    </view>
+
+    <view class="section card stats-card">
+      <view class="metric">
+        <view class="metric-number">{{stats.completedThisWeek}}</view>
+        <view class="metric-label">本周完成</view>
+      </view>
+      <view class="metric">
+        <view class="metric-number">{{stats.upcomingCount}}</view>
+        <view class="metric-label">进行中</view>
+      </view>
+      <view class="metric">
+        <view class="metric-number danger">{{stats.overdueCount}}</view>
+        <view class="metric-label">已逾期</view>
+      </view>
     </view>
   </block>
 

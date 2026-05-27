@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="input-card">
+    <textarea class="todo-textarea" auto-height maxlength="300" placeholder-class="textarea-placeholder" placeholder="试试这样说：『下周三带妈去做骨密度复查』『后天下午接孩子放学，记得带雨伞』『6月15日前缴清电费』" value="{{text}}" bindinput="onTextInput"></textarea>
+    <view class="count">{{text.length}} / 300</view>
+  </view>
+
+  <view class="tip-card">
+    <view class="tip-icon">✨</view>
+    <view class="tip-text">AI 会自动识别时间、地点、涉及成员、事项分类。说话越自然越好。</view>
+  </view>
+
+  <view class="chips">
+    <view class="chip {{quickDate === 'today' ? 'active' : ''}}" bindtap="onPickQuickDate" data-key="today">今天</view>
+    <view class="chip {{quickDate === 'tomorrow' ? 'active' : ''}}" bindtap="onPickQuickDate" data-key="tomorrow">明天</view>
+    <view class="chip {{quickDate === 'nextWeek' ? 'active' : ''}}" bindtap="onPickQuickDate" data-key="nextWeek">下周</view>
+  </view>
+
+  <view class="category-row" bindtap="onPickCategory">
+    <view>分类: {{categoryLabel}}</view>
+    <view class="row-arrow">▾</view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="submit-btn {{canSubmit ? 'enabled' : ''}}" disabled="{{!canSubmit || loading}}" loading="{{loading}}" bindtap="onSubmit">整理为待办</button>
+  </view>
+</view>
