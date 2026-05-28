@@ -25,8 +25,9 @@ build/
 *.pem
 *.key
 
-# 微信开发者工具
+# 微信开发者工具（project.config.json 含 AppID，不入库）
 project.private.config.json
+project.config.json
 
 # Stitch 设计稿（体积大，暂不入库）
 Stitch_UI/

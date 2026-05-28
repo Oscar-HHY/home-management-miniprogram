@@ -36,7 +36,7 @@ codex exec --skip-git-repo-check --sandbox workspace-write "<明确的任务描�
 - 微信小程序代码统一放在 `Wechat Mini-Program/`
 - 提交信息用中文，简洁说明改动
 - 暂未引入 npm / 构建工具，先用原生小程序结构
-- AppID：`REDACTED`
+- AppID：存于本地 `Wechat Mini-Program/project.config.json`（已 gitignore，不入库）
 - 微信云开发环境 ID：`cloud1-d0gxrjpul5ffd6b68`
 - 云数据库集合需手动创建：`users`（openid 唯一索引）、`families`（inviteCode 唯一索引）
 
