@@ -2,7 +2,6 @@
   "name": "aiParse",
   "main": "index.js",
   "dependencies": {
-    "wx-server-sdk": "latest",
-    "openai": "^4.0.0"
+    "wx-server-sdk": "latest"
   }
 }
