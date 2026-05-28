@@ -28,5 +28,8 @@ build/
 # 微信开发者工具
 project.private.config.json
 
+# Stitch 设计稿（体积大，暂不入库）
+Stitch_UI/
+
 # Claude Code 本地配置（保留 settings.json，忽略本地个人配置）
 .claude/settings.local.json
